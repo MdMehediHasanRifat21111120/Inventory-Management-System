@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
-
-## Getting Started
-
-First, run the development server:
-
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+src/
+│
+├── app/                      # Next.js App Router
+│   ├── layout.js
+│   ├── page.js
+│   ├── globals.css
+│
+│   ├── (auth)/              # Route grouping (clean URLs)
+│   │   ├── login/page.js
+│   │   └── register/page.js
+│
+│   ├── (dashboard)/         # Protected routes
+│   │   ├── dashboard/page.js
+│   │
+│   │   ├── products/
+│   │   │   ├── page.js
+│   │   │   ├── [id]/page.js
+│   │   │   ├── create/page.js
+│   │   │   └── edit/[id]/page.js
+│   │   │
+│   │   ├── inventory/
+│   │   │   ├── page.js
+│   │   │
+│   │   └── orders/
+│   │       ├── page.js
+│
+│   └── api/                 # Optional (if not using Supabase fully)
+│       └── products/route.js
+│
+├── components/              # UI Components
+│   ├── ui/                  # Button, Input, Modal
+│   ├── layout/              # Navbar, Sidebar
+│   ├── forms/               # ProductForm, LoginForm
+│   └── shared/              # Loader, EmptyState
+│
+├── features/                # Redux slices (feature-based)
+│   ├── auth/
+│   │   ├── authSlice.js
+│   │   └── authAPI.js
+│   │
+│   ├── products/
+│   │   ├── productSlice.js
+│   │   └── productAPI.js
+│   │
+│   └── inventory/
+│       ├── inventorySlice.js
+│       └── inventoryAPI.js
+│
+├── lib/                     # External configs
+│   ├── supabaseClient.js
+│   ├── apiClient.js         # (optional abstraction)
+│   └── utils.js
+│
+├── hooks/                   # Custom hooks
+│   ├── useAuth.js
+│   ├── useProducts.js
+│   └── useDebounce.js
+│
+├── store/                   # Redux setup
+│   ├── store.js
+│   └── Provider.js
+│
+├── services/                # Business logic layer (IMPORTANT ⭐)
+│   ├── authService.js
+│   ├── productService.js
+│   └── inventoryService.js
+│
+├── constants/
+│   ├── routes.js
+│   └── config.js
+│
+├── styles/
+│   └── globals.css
+│
+└── middleware.js            # Route protection
