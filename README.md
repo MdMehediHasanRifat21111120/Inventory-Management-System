@@ -1,3 +1,4 @@
+```
 src/
 │
 ├── app/                      # Next.js App Router
@@ -73,3 +74,4 @@ src/
 │   └── globals.css
 │
 └── middleware.js            # Route protection
+```
